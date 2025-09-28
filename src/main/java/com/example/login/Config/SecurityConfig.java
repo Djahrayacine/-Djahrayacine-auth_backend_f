@@ -60,11 +60,13 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authz -> authz
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/api/nature-courrier/**").permitAll()
+                        .requestMatchers("/api/moyen-enchainement/**").permitAll()
+                        .requestMatchers("/api/type-courrier/**").permitAll()
                         .requestMatchers("/api/correspondants/**").permitAll()
                         .requestMatchers("/api/courrier/**").permitAll()
-                        .requestMatchers("/api/admin/**").hasAuthority("GROUP_ADMIN")
-                        .requestMatchers("/api/user/**").hasAnyAuthority("GROUP_USER", "GROUP_ADMIN")
-                        .requestMatchers("/api/manager/**").hasAuthority("GROUP_MANAGER")
+                        .requestMatchers("/api/admin/**").permitAll() // TEMPORARY - REMOVE AFTER DEBUG
+                        .requestMatchers("/api/user/**").hasAnyAuthority("USER", "ADMIN")
+                        .requestMatchers("/api/manager/**").hasAuthority("MANAGER")
                         .anyRequest().authenticated()
                 )
                 .authenticationProvider(authenticationProvider())
@@ -76,7 +78,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOriginPatterns(List.of("http://localhost:*")); // FIXED: Allow all localhost ports
+        config.setAllowedOriginPatterns(List.of("http://localhost:*"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.addAllowedHeader("*");
         config.setAllowCredentials(true);

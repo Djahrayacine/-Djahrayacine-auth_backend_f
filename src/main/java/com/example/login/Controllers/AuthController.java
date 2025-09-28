@@ -66,8 +66,9 @@ public class AuthController {
                     userDetails.getAccessiblePages()
             );
 
+            // FIXED: Set httpOnly to false so JavaScript can read the token cookie
             ResponseCookie tokenCookie = ResponseCookie.from("token", token)
-                    .httpOnly(true)
+                    .httpOnly(false)  // CHANGED FROM true TO false
                     .secure(isProd())
                     .sameSite(isProd() ? "None" : "Lax")
                     .domain("localhost")
@@ -122,7 +123,7 @@ public class AuthController {
     @PostMapping("/logout")
     public ResponseEntity<?> logout(HttpServletResponse response) {
         ResponseCookie clearToken = ResponseCookie.from("token", "")
-                .httpOnly(true)
+                .httpOnly(false)  // CHANGED FROM true TO false
                 .secure(isProd())
                 .sameSite(isProd() ? "None" : "Lax")
                 .domain("localhost")

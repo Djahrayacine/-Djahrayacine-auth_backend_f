@@ -44,7 +44,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 Set<String> groups = jwtUtil.getGroupsFromToken(token);
 
                 Set<SimpleGrantedAuthority> authorities = groups.stream()
-                        .map(group -> new SimpleGrantedAuthority("GROUP_" + group))
+                        .map(SimpleGrantedAuthority::new)  // Remove "GROUP_" prefix
                         .collect(Collectors.toSet());
 
                 UsernamePasswordAuthenticationToken auth =

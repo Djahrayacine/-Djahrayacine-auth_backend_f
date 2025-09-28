@@ -21,7 +21,7 @@ public class Group {
     @Column(name = "page")
     private Set<String> accessiblePages = new HashSet<>();
 
-    // Constructors
+
     public Group() {}
 
     public Group(String name, String description) {
@@ -29,7 +29,7 @@ public class Group {
         this.description = description;
     }
 
-    // Getters and Setters
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 

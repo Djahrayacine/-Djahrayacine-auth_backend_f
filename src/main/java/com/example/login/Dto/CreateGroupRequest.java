@@ -8,10 +8,10 @@ public class CreateGroupRequest {
     private String description;
     private List<String> accessiblePages;
 
-    // Constructors
+
     public CreateGroupRequest() {}
 
-    // Getters and Setters
+
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
 

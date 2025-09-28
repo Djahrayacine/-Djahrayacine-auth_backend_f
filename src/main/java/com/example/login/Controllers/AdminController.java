@@ -32,14 +32,14 @@ public class AdminController {
 
     // Get all users
     @GetMapping("/users")
-    @PreAuthorize("hasAuthority('GROUP_ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<List<User>> getAllUsers() {
         return ResponseEntity.ok(userRepository.findAll());
     }
 
     // Create user
     @PostMapping("/users")
-    @PreAuthorize("hasAuthority('GROUP_ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<?> createUser(@RequestBody CreateUserRequest request) {
         try {
             User user = new User();
@@ -61,7 +61,7 @@ public class AdminController {
 
     // Delete user
     @DeleteMapping("/users/{id}")
-    @PreAuthorize("hasAuthority('GROUP_ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<?> deleteUser(@PathVariable Long id) {
         try {
             userRepository.deleteById(id);
@@ -73,14 +73,14 @@ public class AdminController {
 
     // Get all groups
     @GetMapping("/groups")
-    @PreAuthorize("hasAuthority('GROUP_ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<List<Group>> getAllGroups() {
         return ResponseEntity.ok(groupRepository.findAll());
     }
 
     // Create group
     @PostMapping("/groups")
-    @PreAuthorize("hasAuthority('GROUP_ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<?> createGroup(@RequestBody CreateGroupRequest request) {
         try {
             Group group = new Group();
@@ -97,7 +97,7 @@ public class AdminController {
 
     // Delete group
     @DeleteMapping("/groups/{id}")
-    @PreAuthorize("hasAuthority('GROUP_ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<?> deleteGroup(@PathVariable Long id) {
         try {
             groupRepository.deleteById(id);

@@ -8,10 +8,10 @@ public class CreateUserRequest {
     private String password;
     private List<Long> selectedGroups;
 
-    // Constructors
+
     public CreateUserRequest() {}
 
-    // Getters and Setters
+
     public String getUsername() { return username; }
     public void setUsername(String username) { this.username = username; }
 
